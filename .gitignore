@@ -6,6 +6,11 @@ frontend/node_modules/
 backend/node_modules/
 
 # =========================
+# VS Code
+# =========================
+.vscode/
+
+# =========================
 # Build output
 # =========================
 dist/
@@ -13,7 +18,7 @@ build/
 out/
 target/
 
-# Frontend compiled JS / source maps (if generated from TS)
+# Frontend compiled JS / source maps
 frontend/public/js/*.js
 frontend/public/js/*.js.map
 
@@ -36,7 +41,6 @@ pnpm-debug.log*
 # =========================
 # IDE / Editor files
 # =========================
-.vscode/
 .idea/
 *.iml
 
@@ -48,8 +52,6 @@ pnpm-debug.log*
 .LSOverride
 Icon?
 ._*
-
-# Thumbnails
 .DocumentRevisions-V100
 .fseventsd
 .Spotlight-V100
@@ -57,8 +59,6 @@ Icon?
 .Trashes
 .VolumeIcon.icns
 .com.apple.timemachine.donotpresent
-
-# AFP share
 .AppleDB
 .AppleDesktop
 Network Trash Folder
@@ -69,16 +69,11 @@ Temporary Items
 # Java / Spring Boot
 # =========================
 .gradle/
-build/
 !gradle/wrapper/gradle-wrapper.jar
-
-# IntelliJ / Eclipse extras
 .classpath
 .project
 .settings/
 bin/
-
-# Compiled Java files
 *.class
 
 # =========================
