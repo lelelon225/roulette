@@ -1,6 +1,8 @@
 :root {
   --bg-color-main: #1f6b49;
   --bg-color-accent: #0f3b28;
+  --bg-button-color: radial-gradient( #00da2f, #01c82c, #008919);
+  --bg-button-color-disabled: #808080;
   --outline-color: #caa45b;
   --gold: #d4af37;
   --text-color: #f8f5ec;
@@ -57,6 +59,13 @@ select:focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 2px;
 }
+
+.btn:disabled {
+  background: var(--bg-button-color-disabled);
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
 .app {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
@@ -274,7 +283,7 @@ select:focus-visible {
   font-weight: 600;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: var(--radius-sm);
-  background: linear-gradient(180deg, #1b1b1b 0%, #0a0a0a 100%);
+  background: var(--bg-button-color);
   color: var(--text-color);
   box-shadow: var(--shadow-sm);
   cursor: pointer;
@@ -286,6 +295,11 @@ select:focus-visible {
   filter: brightness(1.2);
   transform: translateY(-1px);
   box-shadow: var(--shadow-md);
+}
+
+.reset-btn {
+  background: linear-gradient(180deg, #661010 0%, #3b0808 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .playground {
