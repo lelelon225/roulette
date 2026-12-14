@@ -64,7 +64,7 @@ const column2      = new Set([2,5,8,11,14,17,20,23,26,29,32,35]);
 const column3      = new Set([3,6,9,12,15,18,21,24,27,30,33,36]);
 
 const INITIAL_BALANCE = 100000;
-const SPIN_DURATION_MS = 1500;
+const SPIN_DURATION_MS = 4500;
 
 const gameState: GameState = {
   activeBets: new Map(),
@@ -85,15 +85,13 @@ const wheelImage  = document.querySelector<HTMLImageElement>(".wheel img")!;
 
 const backgroundMusic = new Audio("./assets/sounds/background-music.mp3");
 const winSound        = new Audio("./assets/sounds/coin-sound.mp3");
-const loseSound       = new Audio("./assets/sounds/losing-sound.mp3");
 const rollingSound    = new Audio("./assets/sounds/roulette-sound.mp3");
+const errorSound      = new Audio("./assets/sounds/error-sound.mp3");
 
 backgroundMusic.volume = 0.5;
 backgroundMusic.loop   = true;
 winSound.volume        = 0.7;
-loseSound.volume       = 0.7;
 rollingSound.volume    = 0.8;
-
 backgroundMusic.play().catch((error) => {
   console.error("Failed to play background music:", error);
 });
@@ -200,8 +198,8 @@ function handleSpinResult(result: number): void {
     winSound.currentTime = 0;
     winSound.play();
   } else if (didLose) {
-    loseSound.currentTime = 0;
-    loseSound.play();
+    errorSound.currentTime = 0;
+    errorSound.play();
   }
 
   gameState.balance += totalWinnings;
@@ -234,7 +232,7 @@ function animateWheel(): void {
   startRolling();
   rollingSound.currentTime = 0;
   rollingSound.play();
-  currentRotation += 960;
+  currentRotation += 2048;
   wheelImage.style.transition = `transform ${SPIN_DURATION_MS}ms ease-out`;
   wheelImage.style.transform = `rotate(${currentRotation}deg)`;
 }
@@ -264,11 +262,12 @@ function stopRolling(): void {
   spinButton.innerHTML = "Spin";
   spinButton.disabled = false;
   checkBalance();
+  rollingSound.pause();
 }
 
 function checkBalance(): void {
   if (gameState.balance === 0) {
-    alert.error("You are broke! Resetting game...", 3000);
+    alert.error("You are broke! Waiting on reset", 5000);
     setResetButtonMode(true);
   }
   if (betSelect.value === "all-in" && gameState.balance > 0) {
